@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quarkus3-jvm
+  namespace: spring-quarkus-perf-comparison
+  labels:
+    app: quarkus3-jvm
+spec:
+  replicas: 6
+  selector:
+    matchLabels:
+      app: quarkus3-jvm
+  template:
+    metadata:
+      labels:
+        app: quarkus3-jvm
+        ibm.runtimes.intelligence.monitoring: "true"
+    spec:
+      containers:
+        - name: quarkus3-jvm
+          image: quarkus3-jvm:latest
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              # Causa config change (perf-diag-20261217-412): 100m -> 596m, per https://github.com/bhanvimenghani/Demo_orchestrator/issues/103
+              cpu: "596m"
+              # Causa config change (perf-diag-20261217-412): 128Mi -> 584Mi, per https://github.com/bhanvimenghani/Demo_orchestrator/issues/103
+              memory: "584Mi"
+            limits:
+              # Causa config change (perf-diag-20261217-412): 200m -> 596m, per https://github.com/bhanvimenghani/Demo_orchestrator/issues/103
+              cpu: "596m"
+              # Causa config change (perf-diag-20261217-412): 256Mi -> 584Mi, per https://github.com/bhanvimenghani/Demo_orchestrator/issues/103
+              memory: "584Mi"
